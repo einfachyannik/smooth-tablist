@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "smooth-tablist",
+	"version": "${version}",
+	"name": "Smooth Tablist",
+	"description": "Visual enhancement mod that adds a smooth slide-in animation to the tablist.",
+	"authors": [
+		"einfachyannik"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/smooth-tablist/",
+		"sources": "https://github.com/einfachyannik/smooth-tablist"
+	},
+	"license": "MIT",
+	"icon": "assets/smooth-tablist/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"de.einfachyannik.SmoothTablist"
+		]
+	},
+	"mixins": [
+		"smooth-tablist.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
