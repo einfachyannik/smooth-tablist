@@ -9,7 +9,8 @@
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/smooth-tablist/",
-		"sources": "https://github.com/einfachyannik/smooth-tablist"
+		"sources": "https://github.com/einfachyannik/smooth-tablist",
+		"issues": "https://github.com/einfachyannik/smooth-tablist/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/smooth-tablist/icon.png",
@@ -17,11 +18,19 @@
 	"entrypoints": {
 		"main": [
 			"de.einfachyannik.SmoothTablist"
+		],
+		"modmenu": [
+			"de.einfachyannik.config.ModMenuAPIImpl"
 		]
 	},
 	"mixins": [
 		"smooth-tablist.mixins.json"
 	],
+	"custom": {
+		"modmenu": {
+			"update_checker": true
+		}
+	},
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",

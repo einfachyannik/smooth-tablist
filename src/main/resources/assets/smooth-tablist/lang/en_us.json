@@ -1,0 +1,17 @@
+{
+  "yacl3.config.smooth-tablist:config.category.settings": "Settings",
+  "yacl3.config.smooth-tablist:config.category.settings.group.general": "General",
+  "yacl3.config.smooth-tablist:config.enableSmoothTablist": "Enable Smooth Tablist",
+  "yacl3.config.smooth-tablist:config.category.settings.group.animation": "Animation",
+  "yacl3.config.smooth-tablist:config.easing": "Easing",
+  "yacl3.config.smooth-tablist:config.inMillis": "In Duration",
+  "yacl3.config.smooth-tablist:config.outMillis": "Out Duration",
+  "yacl3.config.enum.Easing.expo": "Exponential",
+  "yacl3.config.enum.Easing.linear": "Linear",
+  "yacl3.config.enum.Easing.quad": "Quadratic",
+  "yacl3.config.enum.Easing.cubic": "Cubic",
+  "yacl3.config.enum.Easing.quart": "Quartic",
+  "yacl3.config.enum.Easing.quint": "Quintic",
+  "yacl3.config.enum.Easing.sine": "Sine",
+  "yacl3.config.enum.Easing.circ": "Circular"
+}
