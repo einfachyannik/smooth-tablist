@@ -23,33 +23,40 @@ public class HudMixin {
 
     @ModifyExpressionValue(method = "extractTabList", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/KeyMapping;isDown()Z"))
     private boolean smoothTablist$keepVisible(boolean keyDown) {
-        if (ModConfig.HANDLER.instance().enableSmoothTablist) {
-            long now = System.nanoTime();
-            ModConfig config = ModConfig.HANDLER.instance();
-            int millis = keyDown ? config.inMillis : config.outMillis;
-            float step = (now - lastNanos) / (Math.max(1, millis) * 1_000_000f);
-            lastNanos = now;
-            progress = Math.clamp(progress + (keyDown ? step : -step), 0f, 1f);
-            return progress > 0f;
+        ModConfig config = ModConfig.HANDLER.instance();
+        long now = System.nanoTime();
+        long elapsedNanos = now - lastNanos;
+        lastNanos = now;
+
+        if (!config.enableSmoothTablist) {
+            progress = keyDown ? 1f : 0f;
+            return keyDown;
         }
-        return keyDown;
+
+        int millis = Math.max(1, keyDown ? config.inMillis : config.outMillis);
+        float step = elapsedNanos / (millis * 1_000_000f);
+        progress = Math.clamp(progress + (keyDown ? step : -step), 0f, 1f);
+        return progress > 0f;
     }
 
     @WrapOperation(method = "extractTabList", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/PlayerTabOverlay;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/world/scores/Scoreboard;Lnet/minecraft/world/scores/Objective;)V"))
     private void smoothTablist$animation(PlayerTabOverlay instance, GuiGraphicsExtractor graphics, int screenWidth, Scoreboard scoreboard, Objective displayObjective, Operation<Void> original){
 
-        float offsetY = 0;
-        if (ModConfig.HANDLER.instance().enableSmoothTablist) {
-            float eased = ModConfig.HANDLER.instance().easing.apply(progress);
-            offsetY = -(1f - eased) * graphics.guiHeight();
+        ModConfig config = ModConfig.HANDLER.instance();
+
+        if (!config.enableSmoothTablist) {
+            original.call(instance, graphics, screenWidth, scoreboard, displayObjective);
+            return;
         }
 
-        if (ModConfig.HANDLER.instance().enableSmoothTablist) {
-            graphics.pose().pushMatrix();
-            graphics.pose().translate(0f, offsetY);
-        }
-        original.call(instance, graphics, screenWidth, scoreboard, displayObjective);
-        if (ModConfig.HANDLER.instance().enableSmoothTablist) {
+        float eased = config.easing.apply(progress);
+        float offsetY = -(1f - eased) * graphics.guiHeight();
+
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(0f, offsetY);
+        try {
+            original.call(instance, graphics, screenWidth, scoreboard, displayObjective);
+        } finally {
             graphics.pose().popMatrix();
         }
 

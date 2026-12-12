@@ -1,6 +1,5 @@
 package de.einfachyannik.config;
 
-import com.google.gson.GsonBuilder;
 import de.einfachyannik.SmoothTablist;
 import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
