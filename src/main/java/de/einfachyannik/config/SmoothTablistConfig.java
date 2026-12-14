@@ -13,7 +13,7 @@ import net.minecraft.client.gui.screens.Screen;
 
 import java.nio.file.Path;
 
-public class ModConfig {
+public class SmoothTablistConfig {
 
     public static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("config");
 

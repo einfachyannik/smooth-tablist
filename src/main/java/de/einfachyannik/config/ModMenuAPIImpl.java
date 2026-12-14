@@ -7,7 +7,7 @@ public class ModMenuAPIImpl implements ModMenuApi {
 
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return ModConfig::createScreen;
+        return SmoothTablistConfig::createScreen;
     }
 
 
