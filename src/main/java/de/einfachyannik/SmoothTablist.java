@@ -1,6 +1,6 @@
 package de.einfachyannik;
 
-import de.einfachyannik.config.ModConfig;
+import de.einfachyannik.config.SmoothTablistConfig;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -16,7 +16,7 @@ public class SmoothTablist implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LOGGER.info("“An error doesn't become a mistake until you refuse to correct it.” - John Lua");
-		ModConfig.HANDLER.load();
+		SmoothTablistConfig.HANDLER.load();
 	}
 
 	public static Identifier id(String path) {

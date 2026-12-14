@@ -3,7 +3,7 @@ package de.einfachyannik.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import de.einfachyannik.config.ModConfig;
+import de.einfachyannik.config.SmoothTablistConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
@@ -23,7 +23,7 @@ public class HudMixin {
 
     @ModifyExpressionValue(method = "extractTabList", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/KeyMapping;isDown()Z"))
     private boolean smoothTablist$keepVisible(boolean keyDown) {
-        ModConfig config = ModConfig.HANDLER.instance();
+        SmoothTablistConfig config = SmoothTablistConfig.HANDLER.instance();
         long now = System.nanoTime();
         long elapsedNanos = now - lastNanos;
         lastNanos = now;
@@ -42,7 +42,7 @@ public class HudMixin {
     @WrapOperation(method = "extractTabList", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/PlayerTabOverlay;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/world/scores/Scoreboard;Lnet/minecraft/world/scores/Objective;)V"))
     private void smoothTablist$animation(PlayerTabOverlay instance, GuiGraphicsExtractor graphics, int screenWidth, Scoreboard scoreboard, Objective displayObjective, Operation<Void> original){
 
-        ModConfig config = ModConfig.HANDLER.instance();
+        SmoothTablistConfig config = SmoothTablistConfig.HANDLER.instance();
 
         if (!config.enableSmoothTablist) {
             original.call(instance, graphics, screenWidth, scoreboard, displayObjective);

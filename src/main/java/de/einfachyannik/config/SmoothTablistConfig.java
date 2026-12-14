@@ -17,7 +17,7 @@ public class SmoothTablistConfig {
 
     public static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("config");
 
-    public static final ConfigClassHandler<ModConfig> HANDLER = ConfigClassHandler.<ModConfig>createBuilder(ModConfig.class)
+    public static final ConfigClassHandler<SmoothTablistConfig> HANDLER = ConfigClassHandler.<SmoothTablistConfig>createBuilder(SmoothTablistConfig.class)
             .id(SmoothTablist.id("config"))
             .serializer(config -> GsonConfigSerializerBuilder.create(config)
                     .setPath(CONFIG_PATH)
